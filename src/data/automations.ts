@@ -61,7 +61,7 @@ export const automations: AutomationItem[] = [
   { platform: "n8n", group: "n8n", title: "AI customer support with webhooks and custom code", image: "/automations/n8n-ai-powered-customer-support-automation-with-webhook-custom-c.webp", generic: false },
   { platform: "n8n", group: "n8n", title: "Content posting to GitHub", image: "/automations/n8n-content-posting-on-github.webp", generic: false },
   { platform: "n8n", group: "n8n", title: "CRM leads KPI summary", image: "/automations/n8n-crm-leads-kpi-summary-via-n8n.webp", generic: false },
-  { platform: "n8n", group: "n8n", title: "HFLIX form data analysis and KPI testing", image: "/automations/n8n-hflix-form-data-anaylysis-and-kpi-testing.webp", generic: false },
+  { platform: "n8n", group: "n8n", title: "HFLIX form data analysis and KPI testing", image: "/automations/n8n-hflix-form-data-analysis-and-kpi-testing.webp", generic: false },
   { platform: "n8n", group: "n8n", title: "Task scheduler with Telegram alerts", image: "/automations/n8n-task-scheduler-with-telegram-alerts-and-error-handling.webp", generic: false },
   { platform: "Zapier", group: "Zapier", title: "Course lead follow-up in GoHighLevel", image: "/automations/zapier-mockup-academic-testing.webp", generic: false },
   { platform: "Zapier", group: "Zapier", title: "API integration and two-way sync", image: "/automations/zapier-api-integration-two-way-synchronization-3.webp", generic: false },
