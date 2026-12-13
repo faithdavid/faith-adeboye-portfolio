@@ -133,7 +133,6 @@ export const cases: CaseStudy[] = [
       "A file goes in and comes back identical, under its own name, with nothing in the encrypted filename to say what it was. The project started from an existing Svelte demo, and the round trip, the filename handling and the file format were rebuilt until both directions worked.",
     image: "/cases/aes.jpg",
     imageAlt: "The AES tool with encrypt and decrypt modes, a password field with a reveal toggle, and a file picker.",
-    art: "",
     accent: "var(--color-accent)",
   },
 ];

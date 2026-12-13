@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 240" role="presentation" focusable="false">
+  <ellipse cx="132" cy="214" rx="48" ry="19" fill="rgba(40,34,22,0.11)"/>
+
+  <!-- shackle, behind the body -->
+  <path d="M 106 104 A 24 24 0 0 1 154 104" fill="none" stroke="#4f6b45" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 106 102 V 132" fill="none" stroke="#4f6b45" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 154 102 V 132" fill="none" stroke="#4f6b45" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- body: isometric block -->
+  <polygon points="82,132 130,160 130,212 82,184" fill="#9a7238"/>
+  <polygon points="178,132 130,160 130,212 178,184" fill="#b98d4e"/>
+  <polygon points="130,104 178,132 130,160 82,132" fill="#d9b276"/>
+
+  <!-- top bevel -->
+  <polygon points="130,110 168,132 160,137 122,115" fill="#e8c48d" opacity="0.75"/>
+
+  <!-- keyhole on the front-right face -->
+  <circle cx="154" cy="166" r="6.2" fill="#5b3a1b"/>
+  <polygon points="151.6,170.6 156.4,170.6 155.4,183.5 152.6,183.5" fill="#5b3a1b"/>
+</svg>
