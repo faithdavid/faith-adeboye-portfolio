@@ -9,7 +9,8 @@ export interface CaseStudy {
   flow: string[];
   stack: string[];
   outcome: string;
-  live: string;
+  live?: string;
+  art?: string;
   image: string;
   imageAlt: string;
   repo?: string;
@@ -110,5 +111,29 @@ export const cases: CaseStudy[] = [
     image: "/cases/lendloop.jpg",
     imageAlt: "LendLoop admin console with active tools, open requests, and the audit log.",
     accent: "var(--color-brand)",
+  },
+  {
+    slug: "aes",
+    num: "05",
+    title: "AES, a file tool that remembers the name",
+    kicker: "Final year project, cryptography",
+    summary:
+      "A browser tool that encrypts any file with AES and a password, saves it as a random .enc file, and carries the original filename and extension inside the encrypted payload so decryption gives both back.",
+    problem:
+      "Encrypting one file is easy. Encrypting a folder of them is not, because the filename tells you what the document is before you decrypt anything. Keep the name and it leaks. Rename the output and the original name is gone for good.",
+    steps: [
+      { t: "Read the bytes", d: "The file is read into a byte array and handed to CryptoJS as a WordArray, so the same code path works for a PDF, an image, or anything else." },
+      { t: "Encrypt with a password", d: "AES runs with the passphrase the user types and returns a base64 payload. No key is stored anywhere, so the password is the only way back in." },
+      { t: "Carry the name inside", d: "The original filename is hex-encoded and stored inside the same payload, next to the extension. The file that lands on disk is twelve random hex characters plus .enc, which says nothing about the contents." },
+      { t: "Restore on decrypt", d: "Decryption reads the payload, decodes the hex name, rebuilds a blob with the right MIME type, and the browser downloads it under its original name and extension." },
+    ],
+    flow: ["Select file", "Password", "AES encrypt", "name + bytes", "random .enc", "Decrypt", "Original name"],
+    stack: ["Svelte 5", "TypeScript", "Vite", "CryptoJS", "Pico CSS"],
+    outcome:
+      "A file goes in and comes back identical, under its own name, with nothing in the encrypted filename to say what it was. The project started from an existing Svelte demo, and the round trip, the filename handling and the file format were rebuilt until both directions worked.",
+    image: "/cases/aes.jpg",
+    imageAlt: "The AES tool with encrypt and decrypt modes, a password field with a reveal toggle, and a file picker.",
+    art: "",
+    accent: "var(--color-accent)",
   },
 ];

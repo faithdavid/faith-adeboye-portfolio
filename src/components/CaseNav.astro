@@ -32,14 +32,16 @@ const shortName = (title: string) => title.split(",")[0];
           </li>
         ))}
       </ul>
-      <a
-        class="btn primary case-nav-live"
-        href={current.live}
-        target="_blank"
-        rel="noreferrer"
-      >
-        Live demo <span aria-hidden="true">&#8599;</span>
-      </a>
+      {current.live && (
+        <a
+          class="btn primary case-nav-live"
+          href={current.live}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Live demo <span aria-hidden="true">&#8599;</span>
+        </a>
+      )}
     </div>
   </div>
 </nav>

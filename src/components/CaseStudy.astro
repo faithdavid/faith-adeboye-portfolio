@@ -26,9 +26,11 @@ const outcomeId = `${study.slug}-outcome`;
           <h1 class="case-hero-title">{study.title}</h1>
           <p class="lede case-hero-lede">{study.summary}</p>
           <div class="actions">
-            <a class="btn primary" href={study.live} target="_blank" rel="noreferrer">
-              Live demo <span aria-hidden="true">&#8599;</span>
-            </a>
+            {study.live && (
+              <a class="btn primary" href={study.live} target="_blank" rel="noreferrer">
+                Live demo <span aria-hidden="true">&#8599;</span>
+              </a>
+            )}
             <a class="btn" href={PDF_HREF}>Case study PDF</a>
             {study.repo && (
               <a class="btn ghost" href={study.repo} target="_blank" rel="noreferrer">
@@ -37,9 +39,10 @@ const outcomeId = `${study.slug}-outcome`;
             )}
           </div>
         </div>
+        {study.art !== "" && (
         <div class="case-hero-art" aria-hidden="true">
           <img
-            src={`/cases/props/${study.slug}.svg`}
+            src={study.art ?? `/cases/props/${study.slug}.svg`}
             alt=""
             width="200"
             height="200"
@@ -47,12 +50,13 @@ const outcomeId = `${study.slug}-outcome`;
             decoding="async"
           />
         </div>
+        )}
       </header>
     </div>
 
     <div class="case-shell">
       <figure class="case-figure">
-        <a href={study.live} target="_blank" rel="noreferrer">
+        <a href={study.live ?? study.image} target={study.live ? "_blank" : undefined} rel="noreferrer">
           <img
             src={study.image}
             alt={study.imageAlt}
@@ -63,7 +67,11 @@ const outcomeId = `${study.slug}-outcome`;
           />
         </a>
         <figcaption>
-          The live app. <a href={study.live} target="_blank" rel="noreferrer">Open it</a>.
+          {study.live ? (
+            <>The live app. <a href={study.live} target="_blank" rel="noreferrer">Open it</a>.</>
+          ) : (
+            <>The build. This one runs locally, with the repository private while the write-up is finished.</>
+          )}
         </figcaption>
       </figure>
 

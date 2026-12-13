@@ -1,0 +1,15 @@
+---
+import CaseLayout from "../../layouts/CaseLayout.astro";
+import CaseStudy from "../../components/CaseStudy.astro";
+import { cases } from "../../data/cases";
+
+const study = cases.find((c) => c.slug === "aes")!;
+---
+
+<CaseLayout
+  slug="aes"
+  title="AES, a file tool that remembers the name | Faith Adeboye"
+  description={study.summary}
+>
+  <CaseStudy study={study} />
+</CaseLayout>
