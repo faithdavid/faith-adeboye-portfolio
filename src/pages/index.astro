@@ -1,0 +1,279 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import EffectCard from "../components/EffectCard.astro";
+import DeskScene from "../components/DeskScene.astro";
+import Icon from "../components/Icon.astro";
+import Sprout from "../components/Sprout.astro";
+import { cases, PDF_HREF } from "../data/cases";
+import AutomationsTeaser from "../components/AutomationsTeaser.astro";
+
+const work = [
+  { title: "AtticGuard brand spot", format: "35s cut", poster: "/work/atticguard.jpg", video: "/work/atticguard.mp4" },
+  { title: "Jason portrait film", format: "42s cut", poster: "/work/jason.jpg", video: "/work/jason.mp4" },
+  { title: "Perfume UGC", format: "5s cut", poster: "/work/perfume.jpg", video: "/work/perfume.mp4" },
+  { title: "Hair serum UGC", format: "5s cut", poster: "/work/hair-serum.jpg", video: "/work/hair-serum.mp4" },
+  { title: "Sunscreen UGC", format: "5s cut", poster: "/work/sunscreen.jpg", video: "/work/sunscreen.mp4" },
+  { title: "Wigs UGC", format: "5s cut", poster: "/work/wigs.jpg", video: "/work/wigs.mp4" },
+  { title: "Burrito ad", format: "53s cut", poster: "/work/burrito.jpg", video: "/work/burrito.mp4" },
+];
+
+const workCount = String(work.length).padStart(2, "0");
+
+const steps = [
+  { n: "01", t: "Brief", d: "One page: audience, offer, tone, references. Nothing starts before that is agreed." },
+  { n: "02", t: "Build", d: "Generate, edit, assemble, and wire the automation. Review at every gate, not at the end." },
+  { n: "03", t: "Ship", d: "Delivered in the format the platform needs, with a system that keeps running after handoff." },
+];
+---
+<Layout
+  title="Faith Adeboye | AI video and automation"
+  description="AI UGC ads, short VSLs, avatar video, and the automations that carry a brief from intake to delivery."
+>
+  <Navbar />
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <video class="hero-media" autoplay muted loop playsinline preload="metadata" poster="/work/motion-intro.jpg" aria-hidden="true" tabindex="-1">
+        <source src="/work/motion-intro.mp4" type="video/mp4" />
+      </video>
+      <div class="wrap hero-copy">
+        <p class="hero-badge" data-hero-badge>
+          AI video producer<br />and automation builder
+        </p>
+        <h1 class="display" id="hero-title">Video that sells.<br />Systems that <em>run themselves.</em></h1>
+        <p class="lede">I make AI UGC ads, short VSLs, and avatar video for paid social. Behind every edit is the pipeline that turns a brief into a delivered asset without anyone pushing it.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">See the work</a>
+          <a class="btn ghost" href="mailto:afd.faithdavid@gmail.com"><Icon name="mail" size={17} /> Email me</a>
+        </div>
+      </div>
+      <a class="hero-about" href="/about/">
+        <img src="/images/faith-portrait.jpg" alt="" width="52" height="52" loading="lazy" decoding="async" />
+        <span class="hero-about-copy">
+          <strong>About Faith</strong>
+          <span>CS, media, automation</span>
+        </span>
+        <span class="hero-about-arrow" aria-hidden="true">&#8594;</span>
+      </a>
+    </section>
+
+    <section class="work-scroller" id="work" aria-labelledby="work-title" data-work-scroller>
+      <div class="work-pin" data-work-pin>
+        <div class="work-shell">
+          <div class="work-head">
+            <div class="work-head-card">
+              <h2 class="section-title" id="work-title">Selected work</h2>
+              <p class="work-intro">Keep scrolling through seven cuts, then the case studies.</p>
+              <button class="work-sound" type="button" data-work-sound aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 9h3.5L12 5.5v13L7.5 15H4z" fill="currentColor" />
+                  <path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  <path class="sound-slash" d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+                <span data-sound-label>Sound off</span>
+              </button>
+              <div class="portal-bed" aria-hidden="true">
+                <div class="bed-plant" data-bed="0"><Sprout kind="flower" size={48} /></div>
+                <div class="bed-plant" data-bed="1"><Sprout kind="flower" size={42} /></div>
+                <div class="bed-plant" data-bed="2"><Sprout kind="succulent" size={40} /></div>
+              </div>
+            </div>
+          </div>
+          <div class="work-rail">
+            <ul class="filmstrip" role="list" aria-label="Selected video work" data-work-track>
+              {work.map((w) => (
+                <li class="work-item">
+                  <a class="work-card" href="#contact" aria-label={`${w.title}, ${w.format}`}>
+                    <div class="work-frame">
+                      <img src={w.poster} alt={`${w.title}, ${w.format}`} width="720" height="1280" loading="lazy" decoding="async" />
+                      <video data-src={w.video} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                    </div>
+                    <div class="work-meta">
+                      <h3>{w.title}</h3>
+                      <span>{w.format}</span>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class="work-progress">
+              <div class="work-progress-line" aria-hidden="true">
+                <span class="work-progress-fill" data-work-progress></span>
+              </div>
+              <p class="work-progress-count" aria-hidden="true">
+                <span data-work-count>01</span>
+                <span class="work-progress-total">/ {workCount}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block cases-block" id="cases" aria-labelledby="cases-title" data-reveal>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="cases-title">Case studies</h2>
+          <div class="section-head-side">
+            <p class="section-head-links">
+              <a href={PDF_HREF}>Read the full PDF</a>
+              <a href="/cases/">All case studies</a>
+            </p>
+            <Sprout kind="flower" size={68} class="head-sprout" />
+          </div>
+        </div>
+        <div class="case-grid">
+          {cases.map((c) => (
+            <EffectCard
+              index={c.num}
+              title={c.title}
+              body={c.summary}
+              tags={c.stack}
+              href={`/cases/${c.slug}/`}
+              accent={c.accent}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <AutomationsTeaser />
+
+    <section class="portal-band" id="portal" aria-labelledby="portal-title">
+      <div class="wrap portal-wrap">
+        <div class="portal-copy">
+          <h2 class="section-title" id="portal-title">Enter the portal.</h2>
+          <p class="portal-lede">Step through and you will find the person behind the work.</p>
+        </div>
+        <a class="portal" href="/about/" aria-label="Enter the portal to learn more about Faith Adeboye">
+          <span class="portal-halo" aria-hidden="true"></span>
+          <span class="portal-shell" aria-hidden="true">
+            <span class="portal-swirl"></span>
+            <svg class="portal-frame" viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="portal-stone" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#cfc6b0" />
+                  <stop offset="0.45" stop-color="#a59a83" />
+                  <stop offset="1" stop-color="#6d6454" />
+                </linearGradient>
+              </defs>
+              <g transform="translate(9,11)" fill="#4a4438">
+                <path fill-rule="evenodd" d="M0 420 L0 168 Q0 36 160 0 Q320 36 320 168 L320 420 Z M44 420 L44 176 Q44 70 160 38 Q276 70 276 176 L276 420 Z" />
+              </g>
+              <path fill="url(#portal-stone)" fill-rule="evenodd" d="M0 420 L0 168 Q0 36 160 0 Q320 36 320 168 L320 420 Z M44 420 L44 176 Q44 70 160 38 Q276 70 276 176 L276 420 Z" />
+              <path d="M44 420 L44 176 Q44 70 160 38 Q276 70 276 176 L276 420" fill="none" stroke="#e9e1cd" stroke-opacity="0.35" stroke-width="2" />
+              <path d="M0 168 Q0 36 160 0 Q320 36 320 168" fill="none" stroke="#e9e1cd" stroke-opacity="0.22" stroke-width="2" />
+              <g stroke="#8fe0c8" stroke-width="2" stroke-linecap="round" opacity="0.75">
+                <path d="M22 300 l8 -10 l8 10" />
+                <path d="M290 300 l-8 -10 l-8 10" />
+                <path d="M28 120 l6 -8 l6 8" />
+                <path d="M286 120 l-6 -8 l-6 8" />
+              </g>
+
+              <defs>
+                <g id="vine-leaf">
+                  <path d="M0 0 C7 -9 18 -11 24 -4 C15 3 6 3 0 0 Z" fill="#3f5638" />
+                  <path d="M0 0 C7 -8 17 -10 23 -4 C14 2 6 2 0 0 Z" fill="#6f8a5c" />
+                  <path d="M2 -1 C9 -6 16 -7 21 -3" fill="none" stroke="#9fc39a" stroke-width="0.9" stroke-linecap="round" />
+                </g>
+                <g id="vine-rose">
+                  <circle cx="-4" cy="-4" r="5" fill="#a8431f" />
+                  <circle cx="4" cy="-4" r="5" fill="#a8431f" />
+                  <circle cx="0" cy="5" r="5" fill="#b4512c" />
+                  <circle cx="-5" cy="3" r="4" fill="#c96a3e" />
+                  <circle cx="5" cy="3" r="4" fill="#c96a3e" />
+                  <circle cx="0" cy="0" r="3.1" fill="#e0b06a" />
+                </g>
+              </defs>
+
+              <g class="portal-vine vine-left">
+                <path d="M40 405 C18 340 16 260 34 190 C46 135 70 85 118 44" fill="none" stroke="#3f5638" stroke-width="4" stroke-linecap="round" />
+                <use href="#vine-leaf" transform="translate(33,358) rotate(-40) scale(.9)" />
+                <use href="#vine-leaf" transform="translate(21,318) rotate(-62) scale(.85)" />
+                <use href="#vine-leaf" transform="translate(27,276) rotate(-26) scale(.95)" />
+                <use href="#vine-leaf" transform="translate(41,232) rotate(-52) scale(.9)" />
+                <use href="#vine-leaf" transform="translate(57,188) rotate(-18) scale(1)" />
+                <use href="#vine-leaf" transform="translate(69,148) rotate(-46) scale(.85)" />
+                <use href="#vine-leaf" transform="translate(87,106) rotate(-20) scale(.95)" />
+                <use href="#vine-leaf" transform="translate(107,72) rotate(-42) scale(.8)" />
+                <use href="#vine-leaf" transform="translate(126,48) rotate(-14) scale(.85)" />
+                <use href="#vine-rose" transform="translate(29,296)" />
+                <use href="#vine-rose" transform="translate(50,196) scale(1.1)" />
+                <use href="#vine-rose" transform="translate(86,104) scale(.9)" />
+              </g>
+
+              <g class="portal-vine vine-right">
+                <path d="M280 405 C302 340 304 260 286 190 C274 135 250 85 202 44" fill="none" stroke="#3f5638" stroke-width="4" stroke-linecap="round" />
+                <use href="#vine-leaf" transform="translate(287,358) rotate(220) scale(.9)" />
+                <use href="#vine-leaf" transform="translate(299,318) rotate(242) scale(.85)" />
+                <use href="#vine-leaf" transform="translate(293,276) rotate(206) scale(.95)" />
+                <use href="#vine-leaf" transform="translate(279,232) rotate(232) scale(.9)" />
+                <use href="#vine-leaf" transform="translate(263,188) rotate(198) scale(1)" />
+                <use href="#vine-leaf" transform="translate(251,148) rotate(226) scale(.85)" />
+                <use href="#vine-leaf" transform="translate(233,106) rotate(200) scale(.95)" />
+                <use href="#vine-leaf" transform="translate(213,72) rotate(222) scale(.8)" />
+                <use href="#vine-leaf" transform="translate(194,48) rotate(194) scale(.85)" />
+                <use href="#vine-rose" transform="translate(291,296)" />
+                <use href="#vine-rose" transform="translate(270,196) scale(1.1)" />
+                <use href="#vine-rose" transform="translate(234,104) scale(.9)" />
+              </g>
+
+              <g class="rose-bush bush-left">
+                <ellipse cx="42" cy="414" rx="46" ry="9" fill="rgba(0,0,0,.35)" />
+                <use href="#vine-leaf" transform="translate(16,404) rotate(-150) scale(1.15)" />
+                <use href="#vine-leaf" transform="translate(30,410) rotate(-118) scale(1.25)" />
+                <use href="#vine-leaf" transform="translate(52,406) rotate(-72) scale(1.15)" />
+                <use href="#vine-leaf" transform="translate(26,392) rotate(-172) scale(1)" />
+                <use href="#vine-leaf" transform="translate(58,392) rotate(-38) scale(1.05)" />
+                <use href="#vine-rose" transform="translate(32,386) scale(1.1)" />
+                <use href="#vine-rose" transform="translate(56,396) scale(.95)" />
+                <use href="#vine-rose" transform="translate(42,404) scale(.8)" />
+              </g>
+
+              <g class="rose-bush bush-right">
+                <ellipse cx="278" cy="414" rx="46" ry="9" fill="rgba(0,0,0,.35)" />
+                <use href="#vine-leaf" transform="translate(304,404) rotate(330) scale(1.15)" />
+                <use href="#vine-leaf" transform="translate(290,410) rotate(298) scale(1.25)" />
+                <use href="#vine-leaf" transform="translate(268,406) rotate(252) scale(1.15)" />
+                <use href="#vine-leaf" transform="translate(294,392) rotate(352) scale(1)" />
+                <use href="#vine-leaf" transform="translate(262,392) rotate(218) scale(1.05)" />
+                <use href="#vine-rose" transform="translate(288,386) scale(1.1)" />
+                <use href="#vine-rose" transform="translate(264,396) scale(.95)" />
+                <use href="#vine-rose" transform="translate(278,404) scale(.8)" />
+              </g>
+            </svg>
+          </span>
+          <span class="portal-enter">Enter <span aria-hidden="true">&#8594;</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="block contact" id="contact" aria-labelledby="contact-title" data-reveal>
+      <div class="wrap contact-split">
+        <div class="contact-copy">
+          <h2 class="display" id="contact-title" style="margin-top:0;">Let&apos;s make the next one.</h2>
+          <p class="lede" style="margin-top:18px;">I am based in Nigeria, WAT, and available for remote work. I overlap with US mornings and European afternoons. Email is the fastest reply.</p>
+          <div class="contact-links">
+            <a class="btn primary" href="mailto:afd.faithdavid@gmail.com"><Icon name="mail" size={17} /> afd.faithdavid@gmail.com</a>
+            <a class="btn" href="https://www.linkedin.com/in/afdfaithdavid"><Icon name="linkedin" size={16} /> LinkedIn</a>
+            <a class="btn" href="https://www.upwork.com/freelancers/~0155496c4b3b2535d2"><Icon name="upwork" size={16} /> Upwork</a>
+            <a class="btn" href="https://github.com/faithdavid"><Icon name="github" size={16} /> GitHub</a>
+          </div>
+        </div>
+        <div class="desk-wrap" data-desk aria-hidden="true">
+          <div class="desk-inner">
+            <DeskScene />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  import "../scripts/workRail";
+  import "../scripts/deskScene";
+  import "../scripts/heroBadge";
+</script>

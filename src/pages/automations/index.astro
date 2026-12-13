@@ -1,0 +1,215 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import { automations, platforms } from "../../data/automations";
+import NextUp from "../../components/NextUp.astro";
+
+const counts = platforms.map((p) => ({
+  name: p,
+  n: automations.filter((a) => a.platform === p).length,
+}));
+---
+
+<Layout
+  title="Automations | Faith Adeboye"
+  description="Workflow captures from client automation builds across Make.com, n8n, Zapier and Taskmagic: lead routing, CRM sync, AI voice, publishing and reporting systems."
+>
+  <Navbar />
+  <main id="main">
+    <section class="auto-index" aria-labelledby="auto-title">
+      <div class="wrap">
+        <div class="auto-shell">
+          <header class="auto-head">
+            <p class="auto-kicker">Systems library</p>
+            <h1 class="auto-title" id="auto-title">The automations behind the work.</h1>
+            <p class="lede">
+              Captures from client builds across four tools. Most frames show one path through a
+              longer scenario, so read them as evidence of the build rather than the whole map: the
+              branch runs on, and the parts that touch a live inbox or a client CRM stay out of
+              frame.
+            </p>
+            <ul class="auto-filters" aria-label="Filter by platform">
+              <li>
+                <button class="auto-chip is-on" type="button" data-filter="all" aria-pressed="true">
+                  All <span>{automations.length}</span>
+                </button>
+              </li>
+              {counts.map((c) => (
+                <li>
+                  <button class="auto-chip" type="button" data-filter={c.name} aria-pressed="false">
+                    {c.name} <span>{c.n}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </header>
+
+          <p class="auto-status" role="status" aria-live="polite" data-status></p>
+
+          <ul class="auto-grid">
+            {automations.map((a) => (
+              <li class="auto-card" data-platform={a.platform}>
+                <button class="auto-shot" type="button" data-src={a.image} data-caption={a.title}>
+                  <img src={a.image} alt={`${a.title}, automation workflow capture`} loading="lazy" decoding="async" width="1500" height="900" />
+                </button>
+                <div class="auto-meta">
+                  <h2 class="auto-name">{a.title}</h2>
+                  <p class="auto-tags">
+                    <span class="auto-tool">{a.platform}</span>
+                    <span class="auto-dot" aria-hidden="true">/</span>
+                    <span class="auto-group">{a.group}</span>
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <p class="auto-foot">
+            Want the underlying scenarios? Ask and I will walk you through any of them live, or send
+            the exported blueprint where the client allows it.
+          </p>
+        </div>
+      </div>
+    </section>
+    <NextUp
+      heading="Where to go next"
+      items={[
+        { href: "/cases/", label: "Read the case studies", note: "Four systems, problem to outcome" },
+        { href: "/resume/", label: "The resume", note: "Roles, stack and the PDF" },
+        { href: "/contact/", label: "Ask about any of these", note: "I can walk through the scenarios" },
+      ]}
+    />
+  </main>
+  <Footer />
+
+  <dialog class="auto-lightbox" data-lightbox aria-label="Workflow capture">
+    <button class="auto-close" type="button" data-close aria-label="Close">Close</button>
+    <img data-lightbox-img src="" alt="" />
+    <p class="auto-caption" data-lightbox-caption></p>
+  </dialog>
+
+  <script>
+    const chips = Array.from(document.querySelectorAll<HTMLButtonElement>(".auto-chip"));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>(".auto-card"));
+    const status = document.querySelector<HTMLElement>("[data-status]");
+    const box = document.querySelector<HTMLDialogElement>("[data-lightbox]");
+    const boxImg = document.querySelector<HTMLImageElement>("[data-lightbox-img]");
+    const boxCap = document.querySelector<HTMLElement>("[data-lightbox-caption]");
+
+    function apply(filter: string) {
+      let shown = 0;
+      cards.forEach((card) => {
+        const match = filter === "all" || card.dataset.platform === filter;
+        card.hidden = !match;
+        if (match) shown += 1;
+      });
+      chips.forEach((chip) => {
+        const on = chip.dataset.filter === filter;
+        chip.classList.toggle("is-on", on);
+        chip.setAttribute("aria-pressed", String(on));
+      });
+      if (status) status.textContent = `Showing ${shown} capture${shown === 1 ? "" : "s"}`;
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => apply(chip.dataset.filter || "all"));
+    });
+
+    document.querySelectorAll<HTMLButtonElement>(".auto-shot").forEach((shot) => {
+      shot.addEventListener("click", () => {
+        if (!box || !boxImg || !boxCap) return;
+        boxImg.src = shot.dataset.src || "";
+        boxImg.alt = `${shot.dataset.caption}, automation workflow capture`;
+        boxCap.textContent = shot.dataset.caption || "";
+        box.showModal();
+      });
+    });
+
+    if (box) {
+      box.addEventListener("click", (event) => {
+        if (event.target === box) box.close();
+      });
+      box.querySelector("[data-close]")?.addEventListener("click", () => box.close());
+    }
+
+    apply("all");
+  </script>
+
+  <style>
+    .auto-index { padding: clamp(44px, 6vw, 80px) 0 clamp(60px, 8vw, 104px); }
+    .auto-shell { max-width: 1180px; }
+    .auto-head { max-width: 72ch; padding-bottom: clamp(22px, 3vw, 32px); border-bottom: 1px solid var(--color-rule); }
+    .auto-kicker {
+      margin: 0 0 12px; font-size: 0.72rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--color-muted);
+    }
+    .auto-title {
+      font-family: var(--font-display); font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.06; letter-spacing: -0.02em; margin: 0;
+    }
+    .auto-head .lede { margin-top: 18px; }
+
+    .auto-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
+    .auto-chip {
+      display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+      padding: 7px 13px; border-radius: 999px; background: transparent;
+      border: 1px solid var(--color-rule-strong); color: var(--color-ink);
+      font: inherit; font-size: 0.84rem;
+    }
+    .auto-chip span { color: var(--color-muted); font-size: 0.78rem; }
+    .auto-chip.is-on { background: var(--color-brand); border-color: var(--color-brand); color: var(--color-brand-ink); }
+    .auto-chip.is-on span { color: var(--color-brand-ink); opacity: 0.7; }
+    .auto-chip:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+    .auto-status { margin: 18px 0 0; font-size: 0.8rem; color: var(--color-muted); }
+
+    .auto-grid {
+      display: grid; gap: clamp(18px, 2.4vw, 30px); margin: 22px 0 0; padding: 0; list-style: none;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+    .auto-card { display: flex; flex-direction: column; gap: 10px; }
+    .auto-card[hidden] { display: none; }
+    .auto-shot {
+      display: block; width: 100%; padding: 10px; cursor: zoom-in;
+      border: 1px solid var(--color-rule); border-radius: 10px; overflow: hidden;
+      background: var(--color-tint);
+    }
+    .auto-shot img {
+      display: block; width: 100%; height: 158px; object-fit: contain;
+      transition: transform 240ms ease;
+    }
+    .auto-shot:hover img { transform: scale(1.02); }
+    .auto-shot:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+    .auto-meta { display: flex; flex-direction: column; gap: 4px; }
+    .auto-name { font-size: 0.95rem; font-weight: 600; margin: 0; line-height: 1.28; }
+    .auto-tags { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.75rem; color: var(--color-muted); }
+    .auto-tool { color: var(--color-accent); font-weight: 600; }
+    .auto-dot { opacity: 0.5; }
+
+    .auto-foot {
+      margin: clamp(34px, 5vw, 56px) 0 0; padding-top: 22px;
+      border-top: 1px solid var(--color-rule); max-width: 62ch; color: var(--color-muted);
+    }
+
+    .auto-lightbox {
+      width: min(1200px, 94vw); max-height: 92vh; padding: 46px 18px 18px;
+      border: 1px solid var(--color-rule); border-radius: 12px; background: var(--color-surface);
+      color: var(--color-ink);
+    }
+    .auto-lightbox::backdrop { background: rgba(10, 9, 7, 0.72); }
+    .auto-lightbox img { display: block; width: 100%; max-height: 76vh; object-fit: contain; }
+    .auto-caption { margin: 12px 0 0; font-size: 0.85rem; color: var(--color-muted); }
+    .auto-close {
+      position: absolute; top: 10px; right: 12px; cursor: pointer;
+      border: 1px solid var(--color-rule-strong); border-radius: 999px;
+      background: transparent; color: var(--color-ink); font: inherit; font-size: 0.78rem; padding: 5px 11px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .auto-shot img { transition: none; }
+      .auto-shot:hover img { transform: none; }
+    }
+  </style>
+</Layout>

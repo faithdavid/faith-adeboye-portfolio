@@ -1,0 +1,45 @@
+---
+import { cases } from "../data/cases";
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const current = cases.find((c) => c.slug === slug) ?? cases[0];
+const shortName = (title: string) => title.split(",")[0];
+---
+
+<nav class="case-nav" aria-label="Case studies">
+  <div class="wrap case-nav-inner">
+    <ol class="case-crumbs" aria-label="Breadcrumb">
+      <li><a href="/">Faith Adeboye</a></li>
+      <li><a href="/cases/">Case studies</a></li>
+      <li aria-current="page">{current.title}</li>
+    </ol>
+    <div class="case-nav-row">
+      <ul class="case-nav-list" role="list">
+        {cases.map((c) => (
+          <li>
+            <a
+              class="case-nav-link"
+              href={`/cases/${c.slug}/`}
+              aria-current={c.slug === current.slug ? "page" : undefined}
+            >
+              <span class="case-nav-index" aria-hidden="true">{c.num}</span>
+              <span>{shortName(c.title)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a
+        class="btn primary case-nav-live"
+        href={current.live}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Live demo <span aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+  </div>
+</nav>

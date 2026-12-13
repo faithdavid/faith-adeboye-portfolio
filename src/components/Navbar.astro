@@ -1,0 +1,100 @@
+---
+const pathname = Astro.url.pathname;
+const onResume = pathname.startsWith("/resume");
+const onCases = pathname.startsWith("/cases");
+const onAutomations = pathname.startsWith("/automations");
+const onAbout = pathname.startsWith("/about");
+const links = [
+  { href: "/resume/", label: "Resume", current: onResume },
+  { href: "/#work", label: "Work", current: false },
+  { href: "/cases/", label: "Case studies", current: onCases },
+  { href: "/automations/", label: "Automations", current: onAutomations },
+  { href: "/about/", label: "About", current: onAbout },
+  { href: "/#contact", label: "Contact", current: false },
+];
+---
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><span>Faith <em>Adeboye</em></span></a>
+    <nav class="nav" aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} aria-current={l.current ? "page" : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <div class="controls">
+      <button id="theme-toggle" class="toggle" type="button" aria-pressed="false">Dark</button>
+      <button id="size-toggle" class="toggle" type="button" aria-pressed="false" aria-label="Use larger text">A+</button>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    var themeBtn = document.getElementById("theme-toggle");
+    var sizeBtn = document.getElementById("size-toggle");
+    var progress = document.getElementById("progress");
+
+    function sync() {
+      var dark = root.dataset.theme === "dark";
+      themeBtn.textContent = dark ? "Light" : "Dark";
+      themeBtn.setAttribute("aria-pressed", String(dark));
+      themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      var large = root.dataset.size === "large";
+      sizeBtn.textContent = large ? "A-" : "A+";
+      sizeBtn.setAttribute("aria-pressed", String(large));
+      sizeBtn.setAttribute("aria-label", large ? "Use normal text size" : "Use larger text");
+    }
+
+    themeBtn.addEventListener("click", function () {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("pf-theme", root.dataset.theme); } catch (e) {}
+      sync();
+    });
+    sizeBtn.addEventListener("click", function () {
+      root.dataset.size = root.dataset.size === "large" ? "normal" : "large";
+      try { localStorage.setItem("pf-size", root.dataset.size); } catch (e) {}
+      sync();
+    });
+    sync();
+
+    function onScroll() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+      progress.style.width = pct + "%";
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // This inline script runs before <main>, so anything with [data-reveal]
+    // does not exist yet. Initialise it once the DOM is parsed.
+    function initBelowFold() {
+      var items = document.querySelectorAll("[data-reveal]");
+      if (reduce || !("IntersectionObserver" in window)) {
+        items.forEach(function (el) { el.classList.add("is-visible"); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        items.forEach(function (el) { io.observe(el); });
+      }
+
+      // Work-card preview and focus handling live in scripts/workRail.ts so
+      // hover, keyboard focus, and the pinned rail share one owner.
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initBelowFold);
+    } else {
+      initBelowFold();
+    }
+  })();
+</script>

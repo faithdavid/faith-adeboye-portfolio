@@ -1,0 +1,57 @@
+---
+import Layout from "./Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import CaseNav from "../components/CaseNav.astro";
+import { cases } from "../data/cases";
+import NextUp from "../components/NextUp.astro";
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+}
+
+const { slug, title, description } = Astro.props;
+const index = cases.findIndex((c) => c.slug === slug);
+const prev = index > 0 ? cases[index - 1] : null;
+const next = index >= 0 && index < cases.length - 1 ? cases[index + 1] : null;
+---
+
+<Layout title={title} description={description}>
+  <Navbar />
+  <CaseNav slug={slug} />
+  <main id="main" class="case-main">
+    <slot />
+  </main>
+  <nav class="case-pager" aria-label="Case study pagination">
+    <div class="wrap case-pager-inner">
+      {prev ? (
+        <a class="case-pager-link" href={`/cases/${prev.slug}/`}>
+          <span class="case-pager-label">Previous case</span>
+          <span class="case-pager-title">{prev.num} {prev.title}</span>
+        </a>
+      ) : (
+        <span class="case-pager-spacer" aria-hidden="true"></span>
+      )}
+      <a class="case-pager-all" href="/cases/">All case studies</a>
+      {next ? (
+        <a class="case-pager-link case-pager-next" href={`/cases/${next.slug}/`}>
+          <span class="case-pager-label">Next case</span>
+          <span class="case-pager-title">{next.num} {next.title}</span>
+        </a>
+      ) : (
+        <span class="case-pager-spacer" aria-hidden="true"></span>
+      )}
+    </div>
+  </nav>
+  <NextUp
+    heading="More proof"
+    items={[
+      { href: "/automations/", label: "The automations library", note: "86 raw workflow captures" },
+      { href: "/cases/", label: "All case studies", note: "Four builds end to end" },
+      { href: "/contact/", label: "Start a project", note: "Tell me the goal and the deadline" },
+    ]}
+  />
+  <Footer />
+</Layout>

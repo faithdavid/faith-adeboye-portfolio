@@ -1,0 +1,58 @@
+---
+interface Props {
+  index: string;
+  title: string;
+  body: string;
+  tags: string[];
+  href: string;
+  accent?: string;
+}
+
+const {
+  index,
+  title,
+  body,
+  tags,
+  href,
+  accent = "var(--color-accent)",
+} = Astro.props;
+
+const headingId = `case-${index}-${title
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-")
+  .replace(/(^-|-$)/g, "")}`;
+---
+
+<div class="card3d-stage" data-card3d-stage>
+  <article
+    class="card3d"
+    data-card3d
+    aria-labelledby={headingId}
+    style={`--card-accent: ${accent}`}
+  >
+    <div class="card3d-content">
+      <div class="card3d-head">
+        <span class="card3d-index" aria-hidden="true">{index}</span>
+        <span class="card3d-kicker">Case study</span>
+      </div>
+      <h3 class="card3d-title" id={headingId}>
+        <a class="card3d-link" href={href}>{title}</a>
+      </h3>
+      <p class="card3d-body">{body}</p>
+      <ul class="card3d-tags" aria-label="Stack">
+        {tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+      <span class="card3d-cta">Read the case study <span aria-hidden="true">&rarr;</span></span>
+    </div>
+    <div class="card3d-rail" aria-hidden="true">
+      <span class="card3d-grid"></span>
+      <span class="card3d-rings"></span>
+      <span class="card3d-ghost">{index}</span>
+    </div>
+    <span class="card3d-sheen" aria-hidden="true"></span>
+  </article>
+</div>
+
+<script>
+  import "../scripts/card3d";
+</script>

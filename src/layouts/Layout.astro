@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+
+const site = "https://faith-adeboye.surge.sh";
+const canonical = new URL(Astro.url.pathname, site).href;
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Adeboye Faith Aregbesola",
+  alternateName: "Faith Adeboye",
+  url: site,
+  jobTitle: "Automation and AI systems builder",
+  email: "mailto:afd.faithdavid@gmail.com",
+  address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
+  sameAs: [
+    "https://www.linkedin.com/in/afdfaithdavid",
+    "https://github.com/faithdavid",
+    "https://www.upwork.com/freelancers/~0155496c4b3b2535d2",
+  ],
+};
+---
+<!doctype html>
+<html lang="en" data-theme="light" data-size="normal">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f4f0e6" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem("pf-theme");
+          if (t !== "light" && t !== "dark") {
+            t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          document.documentElement.dataset.theme = t;
+          if (localStorage.getItem("pf-size") === "large") {
+            document.documentElement.dataset.size = "large";
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+    <script>
+    import "../scripts/fluidHeadings";
+  </script>
+</body>
+</html>

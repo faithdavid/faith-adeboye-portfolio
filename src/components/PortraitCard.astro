@@ -1,0 +1,162 @@
+---
+/**
+ * Portrait card: a tilting 3D frame with isometric plants around it. The plants
+ * rest as buds and sprout when the stage is hovered or focused.
+ */
+---
+
+<div class="portrait-stage" data-portrait-stage>
+  <div class="portrait-card" data-portrait-card>
+    <img
+      src="/images/faith-portrait.jpg"
+      alt="Faith Adeboye"
+      width="800"
+      height="1000"
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="portrait-sheen" aria-hidden="true"></span>
+  </div>
+
+  <div class="plant plant-a" aria-hidden="true">
+    <svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="60" cy="160" rx="34" ry="9" fill="rgba(40,34,22,.12)" />
+      <ellipse cx="60" cy="126" rx="31" ry="10" fill="#8f4b2b" />
+      <path d="M29 126 L35 154 Q60 164 85 154 L91 126 Z" fill="#b4512c" />
+      <path d="M60 126 L60 158 Q74 156 85 154 L91 126 Z" fill="#9b4525" />
+      <ellipse cx="60" cy="125" rx="27" ry="8" fill="#3a2f24" />
+      <g class="stem">
+        <path d="M60 126 C 44 100 38 62 46 28 C 58 54 62 90 64 126 Z" fill="#4f6b45" />
+        <path d="M62 126 C 66 96 74 66 84 44 C 84 74 74 104 68 126 Z" fill="#6f8a5c" />
+        <path d="M60 126 C 52 104 48 78 52 52 C 62 74 64 100 64 126 Z" fill="#7fb489" />
+        <path d="M60 126 C 70 108 78 88 82 70 C 78 96 70 116 64 126 Z" fill="#3f5638" />
+        <path d="M60 126 C 58 102 60 76 66 58 C 68 82 66 108 64 126 Z" fill="#5c7a4e" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="plant plant-b" aria-hidden="true">
+    <svg viewBox="0 0 120 180" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="60" cy="170" rx="30" ry="8" fill="rgba(40,34,22,.12)" />
+      <ellipse cx="60" cy="140" rx="26" ry="8" fill="#8f4b2b" />
+      <path d="M34 140 L39 164 Q60 172 81 164 L86 140 Z" fill="#b4512c" />
+      <path d="M60 140 L60 168 Q72 166 81 164 L86 140 Z" fill="#9b4525" />
+      <ellipse cx="60" cy="139" rx="22" ry="6.5" fill="#3a2f24" />
+      <g class="stem">
+        <path d="M60 139 C 56 112 66 88 62 58" stroke="#4f6b45" stroke-width="3.5" fill="none" stroke-linecap="round" />
+        <path d="M60 118 C 48 112 42 100 40 90 C 52 96 58 106 60 118 Z" fill="#6f8a5c" />
+        <path d="M62 106 C 74 102 82 92 86 82 C 74 88 66 96 62 106 Z" fill="#4f6b45" />
+      </g>
+      <g class="bloom">
+        <g fill="#e0b06a">
+          <ellipse cx="62" cy="44" rx="7" ry="13" />
+          <ellipse cx="62" cy="44" rx="7" ry="13" transform="rotate(60 62 58)" />
+          <ellipse cx="62" cy="44" rx="7" ry="13" transform="rotate(120 62 58)" />
+          <ellipse cx="62" cy="44" rx="7" ry="13" transform="rotate(180 62 58)" />
+          <ellipse cx="62" cy="44" rx="7" ry="13" transform="rotate(240 62 58)" />
+          <ellipse cx="62" cy="44" rx="7" ry="13" transform="rotate(300 62 58)" />
+        </g>
+        <circle cx="62" cy="58" r="7" fill="#a8431f" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="plant plant-c" aria-hidden="true">
+    <svg viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="50" cy="106" rx="24" ry="6" fill="rgba(40,34,22,.12)" />
+      <ellipse cx="50" cy="86" rx="21" ry="6.5" fill="#8f4b2b" />
+      <path d="M29 86 L33 102 Q50 108 67 102 L71 86 Z" fill="#b4512c" />
+      <path d="M50 86 L50 105 Q60 104 67 102 L71 86 Z" fill="#9b4525" />
+      <ellipse cx="50" cy="85" rx="17" ry="5" fill="#3a2f24" />
+      <g class="stem">
+        <path d="M50 85 C 40 76 34 64 40 54 C 48 62 50 74 50 85 Z" fill="#4f6b45" />
+        <path d="M50 85 C 60 76 66 64 60 54 C 52 62 50 74 50 85 Z" fill="#6f8a5c" />
+        <path d="M50 85 C 42 84 32 78 30 68 C 40 70 48 76 50 85 Z" fill="#7fb489" />
+        <path d="M50 85 C 58 84 68 78 70 68 C 60 70 52 76 50 85 Z" fill="#3f5638" />
+        <path d="M50 85 C 46 74 46 62 50 50 C 54 62 54 74 50 85 Z" fill="#5c7a4e" />
+        <path d="M50 85 C 56 78 66 72 78 72 C 68 80 58 84 50 85 Z" fill="#4f6b45" />
+        <path d="M50 85 C 44 78 34 72 22 72 C 32 80 42 84 50 85 Z" fill="#6f8a5c" />
+      </g>
+    </svg>
+  </div>
+</div>
+
+<style>
+  .portrait-stage {
+    position: relative;
+    padding: 46px 34px 42px;
+    perspective: 1000px;
+  }
+  .portrait-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    transform: rotateX(calc(2.5deg + var(--rx, 0deg))) rotateY(calc(-3.5deg + var(--ry, 0deg)));
+    transform-style: preserve-3d;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease-out;
+  }
+  .portrait-stage:hover .portrait-card {
+    box-shadow:
+      0 2px 3px rgba(45, 38, 24, 0.08),
+      0 34px 60px -32px rgba(45, 38, 24, 0.5);
+  }
+  .portrait-card img { display: block; width: 100%; height: auto; }
+  .portrait-sheen {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 255, 255, 0.22),
+      transparent 62%
+    );
+    opacity: 0;
+    transition: opacity 300ms ease-out;
+    pointer-events: none;
+  }
+  .portrait-stage:hover .portrait-sheen { opacity: 1; }
+
+  .plant {
+    position: absolute;
+    pointer-events: none;
+    filter: drop-shadow(0 12px 14px rgba(45, 38, 24, 0.14));
+  }
+  .plant svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .plant .stem, .plant .bloom { transform-box: fill-box; }
+  .plant .stem {
+    transform-origin: 50% 100%;
+    transform: scaleY(0.38);
+    transition: transform 900ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  .plant .bloom {
+    transform-origin: 50% 82%;
+    transform: scale(0);
+    transition: transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: calc(var(--d, 0ms) + 320ms);
+  }
+  .portrait-stage:hover .plant .stem,
+  .portrait-stage:focus-within .plant .stem { transform: scaleY(1); }
+  .portrait-stage:hover .plant .bloom,
+  .portrait-stage:focus-within .plant .bloom { transform: scale(1); }
+
+  .plant-a { width: 108px; left: -26px; bottom: -12px; --d: 0ms; }
+  .plant-b { width: 100px; right: -20px; bottom: -10px; --d: 90ms; }
+  .plant-c { width: 82px; right: -14px; top: -16px; --d: 180ms; transform: rotate(6deg); }
+
+  @media (max-width: 860px) {
+    .portrait-stage { max-width: 340px; margin-inline: auto; padding: 38px 26px 34px; }
+    .plant-a { width: 88px; left: -16px; }
+    .plant-b { width: 84px; right: -14px; }
+    .plant-c { width: 64px; right: -8px; top: -10px; }
+  }
+  @media (hover: none) and (pointer: coarse) {
+    /* No hover on touch: show the plants grown and blooming. */
+    .plant .stem, .plant .bloom { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .plant .stem, .plant .bloom { transform: none; }
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
+import PortraitCard from "../components/PortraitCard.astro";
+import NextUp from "../components/NextUp.astro";
+---
+<Layout
+  title="About | Faith Adeboye"
+  description="AI video producer and automation builder based in Nigeria."
+>
+  <Navbar />
+  <main id="main">
+    <section class="block about">
+      <div class="wrap about-grid">
+        <div class="about-portrait">
+          <PortraitCard />
+        </div>
+        <div class="about-copy">
+          <h1 class="display about-title">I make the ad and the machine behind it.</h1>
+          <p class="lede" style="margin-top:24px">I studied computer science, then did software engineering and networking internships, one with a Cisco partner. Every time, I ended up back in media: video, multimedia, the creative side.</p>
+          <p class="lede" style="margin-top:16px">I got good at it, so I offer it as a service alongside the technical work. In every role the same gap showed up: the creative was strong, but the handoff was manual. Files by WhatsApp, briefs in a doc, reminders in someone's head.</p>
+          <p class="lede" style="margin-top:16px">So I learned the automation side. Make.com, n8n, Python, webhooks, Airtable, Supabase. Now I build both halves: the asset that goes in front of a buyer, and the pipeline that gets it there without supervision.</p>
+          <p class="lede" style="margin-top:16px">Most of my client work is private, which is why this site leans on case studies and finished pieces rather than open code. The one public system is the pre-market scoring pipeline on GitHub.</p>
+          <div class="actions" style="margin-top:32px">
+            <a class="btn primary" href="/#contact"><Icon name="mail" size={17} /> Work with me</a>
+            <a class="btn" href="/#cases">Read the case studies</a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap about-video-wrap">
+        <div class="about-video">
+          <h2 class="about-video-title">A short intro</h2>
+          <video controls playsinline preload="none" poster="/work/intro-poster.jpg" width="1280" height="720">
+            <source src="/work/intro.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
+    <NextUp
+      heading="See the work"
+      items={[
+        { href: "/cases/", label: "Case studies", note: "Four systems, problem to outcome" },
+        { href: "/automations/", label: "Automations library", note: "86 workflow captures" },
+        { href: "/contact/", label: "Get in touch", note: "Email or WhatsApp" },
+      ]}
+    />
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  import "../scripts/portraitCard";
+</script>

@@ -1,0 +1,262 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import NextUp from "../../components/NextUp.astro";
+
+const jobs = [
+  {
+    role: "GTM and Automation Engineer (Independent)",
+    org: "Upwork, remote",
+    dates: "Aug 2025 to Present",
+    points: [
+      "Built an inbound lead pipeline for a US lender: a Retell AI and Twilio voice agent answers calls, the OpenAI API summarizes each call, leads land in Airtable, and alerts go to Gmail and Slack.",
+      "Wrote a Cloudflare Worker in TypeScript for a US auto dealer converting raw ADF XML vehicle leads into structured Airtable records.",
+      "Built a Make.com content pipeline for a US consultancy: Typeform intake, AI-generated captions and images, and scheduled publishing to LinkedIn and Instagram.",
+      "Run automated video ad campaigns for AtticGuard on YouTube and Meta.",
+    ],
+  },
+  {
+    role: "Backend Software Engineer Intern",
+    org: "CoralPay Technology, Nigeria",
+    dates: "Apr 2024 to Nov 2024",
+    points: [
+      "Integrated banks, telecoms, and gaming merchants onto the company's payment APIs, running integration tests before each go-live.",
+      "Built C# and .NET microservices for payment transaction flows at a licensed switching company.",
+      "Built an internal employee portal with ASP.NET Core MVC, Entity Framework Core and SQL Server.",
+      "Handled merchant incidents on live calls and documented endpoints in Swagger for merchant teams.",
+    ],
+  },
+  {
+    role: "Cybersecurity and Networking Engineering Intern",
+    org: "INTECU, Obafemi Awolowo University, Ile-Ife",
+    dates: "Mar 2024 to Jul 2024",
+    points: [
+      "Repaired routers, switches, and cabling to restore network access across faculties and departments.",
+      "Supported campus IP filtering and firewalls day to day, and mapped the network into topology diagrams.",
+    ],
+  },
+  {
+    role: "UI and UX Design Intern",
+    org: "OAU Software Design Studio, Ile-Ife",
+    dates: "Jul 2023 to Sep 2023",
+    points: [
+      "Designed a banking app prototype end to end in Figma: onboarding, account overview, transfers, and transaction history.",
+      "Applied UI and UX fundamentals across the prototype, including layout, type hierarchy, and reusable components.",
+    ],
+  },
+];
+
+const skills = [
+  { k: "Lead capture and routing", v: "webhooks, XML and JSON parsing, Airtable, Zoho Bookings, Gmail, Slack" },
+  { k: "Automation", v: "Make.com (five certifications), n8n, Zapier, Power Automate" },
+  { k: "AI workflows", v: "Retell AI, Twilio, OpenAI API, Whisper, knowledge-base agents" },
+  { k: "Code", v: "Python (FastAPI), TypeScript (Cloudflare Workers), C# and .NET" },
+  { k: "APIs and delivery", v: "REST, OAuth, Postman, Swagger, Docker, Railway, Azure, Linux" },
+  { k: "Marketing", v: "Google Digital Marketing and E-Commerce, Meta Blueprint, TikTok Ads" },
+];
+
+const systems = [
+  { k: "AI therapy web app, Kuwait", v: "D-ID avatar streaming, Whisper speech-to-text, OTP login, Supabase session history, and a React front end." },
+  { k: "Teams Auto Attendants, Germany", v: "16 PowerShell scripts read five Outlook calendars through Microsoft Graph every 15 minutes." },
+  { k: "Pre-market stock scoring", v: "Python pipeline ranks stocks before the market opens, posts ranked results to Airtable, and alerts through Gmail and Zapier." },
+  { k: "Local AI assistant, China", v: "Hermes Agent on a GPU server, with Tailscale and ZeroTier for remote access." },
+];
+
+const certs = [
+  { text: "Anthropic: Building with the Claude API, December 2026" },
+  { text: "Make.com: Foundation, Basics, Intermediate, Advanced, AI Automation Explorer" },
+  {
+    text: "Cisco: Introduction to Cybersecurity, verified on ",
+    link: { href: "https://www.credly.com/badges/b1030e3c-0d65-437c-b61a-51339bbb455f/public_url", label: "Credly" },
+  },
+];
+---
+
+<Layout
+  title="Resume | Faith Adeboye"
+  description="Resume of Faith Adeboye, a GTM and automation engineer building lead-routing, AI voice, and workflow systems for clients in the US, Germany, Kuwait, and China."
+>
+  <Navbar />
+  <main id="main">
+    <section class="res" aria-labelledby="res-name">
+      <div class="wrap">
+        <div class="res-shell">
+          <header class="res-head">
+            <div>
+              <p class="res-kicker">Resume</p>
+              <h1 class="res-name" id="res-name">Adeboye Faith Aregbesola</h1>
+              <p class="res-role">GTM Engineer</p>
+              <p class="res-contact">
+                Lagos, Nigeria (WAT, UTC+1) / +234 915 418 0475 /
+                <a href="mailto:afd.faithdavid@gmail.com">afd.faithdavid@gmail.com</a>
+              </p>
+              <p class="res-contact">
+                <a href="https://www.linkedin.com/in/afdfaithdavid">linkedin.com/in/afdfaithdavid</a> /
+                <a href="https://github.com/faithdavid">github.com/faithdavid</a>
+              </p>
+            </div>
+            <a class="res-download" href="/work/Resume_Faith_Adeboye.pdf" download>
+              Download PDF <span aria-hidden="true">↓</span>
+            </a>
+          </header>
+
+          <section class="res-block" aria-labelledby="res-summary">
+            <h2 id="res-summary">Summary</h2>
+            <p>
+              GTM engineer who builds the systems that capture leads, route them, and keep records up to
+              date. Shipped inbound voice-agent and lead-routing pipelines for clients in the US, Germany,
+              Kuwait, and China using Retell AI, Twilio, OpenAI, Airtable, Zoho Bookings, Make.com and n8n.
+              Completed 11 Upwork contracts at 100% job success, writes Python, TypeScript, and C#, and is
+              available for full-time remote work.
+            </p>
+          </section>
+
+          <section class="res-block" aria-labelledby="res-skills">
+            <h2 id="res-skills">Core skills</h2>
+            <dl class="res-rows">
+              {skills.map((s) => (
+                <div class="res-row">
+                  <dt>{s.k}</dt>
+                  <dd>{s.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section class="res-block" aria-labelledby="res-exp">
+            <h2 id="res-exp">Experience</h2>
+            {jobs.map((j) => (
+              <article class="res-job">
+                <h3>{j.role}</h3>
+                <p class="res-meta">{j.org} <span aria-hidden="true">/</span> {j.dates}</p>
+                <ul>
+                  {j.points.map((p) => <li>{p}</li>)}
+                </ul>
+              </article>
+            ))}
+          </section>
+
+          <section class="res-block" aria-labelledby="res-volunteer">
+            <h2 id="res-volunteer">Volunteer and recognition</h2>
+            <p>
+              <b>Microsoft Learn Student Ambassador</b>, Microsoft, Jul 2023 to Present. Ran technology
+              workshops with speakers from Macau, India, and Brazil, mentored peers on AI and automation,
+              and spoke at TEDx VIT Chennai.
+            </p>
+          </section>
+
+          <section class="res-block" aria-labelledby="res-systems">
+            <h2 id="res-systems">Selected systems</h2>
+            <dl class="res-rows">
+              {systems.map((s) => (
+                <div class="res-row">
+                  <dt>{s.k}</dt>
+                  <dd>{s.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section class="res-block" aria-labelledby="res-certs">
+            <h2 id="res-certs">Certifications</h2>
+            <ul class="res-plain">
+              {certs.map((c) => (
+                <li>
+                  {c.text}
+                  {c.link ? <a href={c.link.href}>{c.link.label}</a> : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section class="res-block" aria-labelledby="res-edu">
+            <h2 id="res-edu">Education</h2>
+            <p class="res-degree">B.Sc. Computer Science with Economics</p>
+            <p class="res-meta">Obafemi Awolowo University, Ile-Ife, Nigeria</p>
+            <p class="res-meta">July 2026</p>
+          </section>
+
+          <section class="res-block" aria-labelledby="res-lang">
+            <h2 id="res-lang">Languages</h2>
+            <p>English: proficient</p>
+            <p>Yoruba: written and spoken</p>
+            <p>Spanish: beginner</p>
+          </section>
+        </div>
+      </div>
+    </section>
+    <NextUp
+      heading="See it applied"
+      items={[
+        { href: "/cases/", label: "Case studies", note: "Four systems, problem to outcome" },
+        { href: "/automations/", label: "Automations library", note: "86 workflow captures" },
+        { href: "/work/Resume_Faith_Adeboye.pdf", label: "Download the PDF", note: "One page, A4" },
+      ]}
+    />
+  </main>
+  <Footer />
+
+  <style>
+    .res { padding: clamp(44px, 6vw, 80px) 0 clamp(60px, 8vw, 104px); }
+    .res-shell { max-width: 860px; }
+
+    .res-head {
+      display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start;
+      justify-content: space-between;
+      padding-bottom: clamp(22px, 3vw, 30px);
+      border-bottom: 1px solid var(--color-rule);
+    }
+    .res-kicker {
+      margin: 0 0 10px; font-size: 0.72rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--color-muted);
+    }
+    .res-name {
+      font-family: var(--font-display); font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+      line-height: 1.05; letter-spacing: -0.02em; margin: 0;
+    }
+    .res-role {
+      margin: 8px 0 0; font-size: 0.78rem; letter-spacing: 0.14em;
+      text-transform: uppercase; font-weight: 600; color: var(--color-accent);
+    }
+    .res-contact { margin: 10px 0 0; font-size: 0.85rem; color: var(--color-muted); }
+    .res-contact a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--color-rule-strong); }
+    .res-contact a:hover { border-color: var(--color-accent); color: var(--color-ink); }
+
+    .res-download {
+      display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+      padding: 11px 18px; border-radius: 999px; text-decoration: none;
+      background: var(--color-brand); color: var(--color-brand-ink);
+      font-size: 0.86rem; font-weight: 600;
+    }
+    .res-download:hover { background: var(--color-accent); color: #fff; }
+
+    .res-block { padding-top: clamp(24px, 3.4vw, 36px); }
+    .res-block h2 {
+      font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--color-muted); font-weight: 700; margin: 0 0 12px;
+    }
+    .res-block p { margin: 0 0 8px; }
+
+    .res-rows { margin: 0; display: flex; flex-direction: column; gap: 7px; }
+    .res-row { display: grid; grid-template-columns: minmax(150px, 210px) 1fr; gap: 12px; }
+    .res-row dt { font-weight: 600; font-size: 0.9rem; }
+    .res-row dd { margin: 0; font-size: 0.9rem; color: var(--color-muted); }
+
+    .res-job { margin-bottom: 20px; }
+    .res-job:last-child { margin-bottom: 0; }
+    .res-job h3 { font-size: 1rem; font-weight: 600; margin: 0; }
+    .res-meta { font-size: 0.82rem; color: var(--color-muted); margin: 3px 0 8px; }
+    .res-job ul { margin: 0; padding-left: 18px; list-style: disc; }
+    .res-job li { margin-bottom: 5px; font-size: 0.92rem; display: list-item; }
+
+    .res-plain { margin: 0; padding-left: 18px; list-style: disc; }
+    .res-plain li { margin-bottom: 4px; font-size: 0.92rem; display: list-item; }
+
+    .res-degree { font-weight: 600; margin: 0 0 3px; }
+
+    @media (max-width: 620px) {
+      .res-row { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
+</Layout>

@@ -1,0 +1,41 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import DeskScene from "../components/DeskScene.astro";
+import Icon from "../components/Icon.astro";
+---
+<Layout
+  title="Contact | Faith Adeboye"
+  description="Email Faith Adeboye about AI video, UGC ads, avatar video, or automation work."
+>
+  <Navbar />
+  <main id="main">
+    <section class="block contact">
+      <div class="wrap contact-split">
+        <div class="contact-copy">
+          <h1 class="display" id="contact-title" style="margin-top:0">Tell me what you need to ship.</h1>
+          <p class="lede" style="margin-top:24px">Tell me whether you need a UGC ad, a short VSL, an avatar piece, or the automation that carries the brief. Send the goal, the deadline, and one reference you like. I reply within one working day.</p>
+          <div class="contact-links" style="margin-top:32px">
+            <a class="btn primary" href="mailto:afd.faithdavid@gmail.com"><Icon name="mail" size={17} /> afd.faithdavid@gmail.com</a>
+            <a class="btn" href="https://wa.me/2349154180475"><Icon name="whatsapp" size={16} /> WhatsApp</a>
+            <a class="btn" href="https://www.linkedin.com/in/afdfaithdavid"><Icon name="linkedin" size={16} /> LinkedIn</a>
+            <a class="btn" href="https://www.upwork.com/freelancers/~0155496c4b3b2535d2"><Icon name="upwork" size={16} /> Upwork</a>
+            <a class="btn" href="https://github.com/faithdavid"><Icon name="github" size={16} /> GitHub</a>
+          </div>
+          <p class="lede" style="margin-top:24px;font-size:1rem">I am in Nigeria, on WAT and UTC+1, and available for remote work. I overlap with US mornings and European afternoons.</p>
+        </div>
+        <div class="desk-wrap" data-desk aria-hidden="true">
+          <div class="desk-inner">
+            <DeskScene />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  import "../scripts/deskScene";
+</script>

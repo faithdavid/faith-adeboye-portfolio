@@ -1,0 +1,15 @@
+---
+import CaseLayout from "../../layouts/CaseLayout.astro";
+import CaseStudy from "../../components/CaseStudy.astro";
+import { cases } from "../../data/cases";
+
+const study = cases.find((c) => c.slug === "lendloop")!;
+---
+
+<CaseLayout
+  slug="lendloop"
+  title="LendLoop, a lending board with a real backend | Faith Adeboye"
+  description={study.summary}
+>
+  <CaseStudy study={study} />
+</CaseLayout>

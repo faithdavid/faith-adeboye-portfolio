@@ -1,0 +1,68 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import { cases } from "../../data/cases";
+import Sprout from "../../components/Sprout.astro";
+import NextUp from "../../components/NextUp.astro";
+
+const all = cases;
+---
+
+<Layout
+  title="Case studies | Faith Adeboye"
+  description="Four systems: a live AI therapy app, a repaired lead feed, a pre-market scoring pipeline, and a tool-lending board with a real backend."
+>
+  <Navbar />
+  <main id="main">
+    <section class="case-index" aria-labelledby="case-index-title">
+      <div class="wrap">
+        <div class="case-shell">
+          <header class="case-index-head">
+            <h1 class="case-index-title-main" id="case-index-title">Four systems, built end to end.</h1>
+            <p class="lede">
+              Each one started as a broken handoff or a live product problem. Read the build, the
+              stack, and what changed.
+            </p>
+            <Sprout kind="flower" size={72} class="index-sprout" />
+          </header>
+          <ol class="case-index-list">
+            {all.map((c) => (
+              <li class="case-index-item">
+                <a class="case-index-link" href={`/cases/${c.slug}/`}>
+                  <span class="case-index-num" aria-hidden="true">{c.num}</span>
+                  <span class="case-index-body">
+                    <span class="case-index-kicker">{c.kicker}</span>
+                    <h2 class="case-index-title">{c.title}</h2>
+                    <span class="case-index-summary">{c.summary}</span>
+                    <span class="case-index-stack">{c.stack.join(" / ")}</span>
+                  </span>
+                  <span class="case-index-art" aria-hidden="true">
+                    <img
+                      src={`/cases/props/${c.slug}.svg`}
+                      alt=""
+                      width="150"
+                      height="150"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <span class="case-index-arrow" aria-hidden="true">&#8594;</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+    <NextUp
+      heading="Go deeper"
+      items={[
+        { href: "/automations/", label: "The automations library", note: "86 raw workflow captures" },
+        { href: "/resume/", label: "The resume", note: "Who built these, and when" },
+        { href: "/contact/", label: "Start a project", note: "Tell me the goal and the deadline" },
+      ]}
+    />
+  </main>
+  <Footer />
+</Layout>
