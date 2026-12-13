@@ -1,10 +1,12 @@
 ---
 const pathname = Astro.url.pathname;
+const onHome = pathname === "/";
 const onResume = pathname.startsWith("/resume");
 const onCases = pathname.startsWith("/cases");
 const onAutomations = pathname.startsWith("/automations");
 const onAbout = pathname.startsWith("/about");
 const links = [
+  { href: "/", label: "Home", current: onHome },
   { href: "/resume/", label: "Resume", current: onResume },
   { href: "/#work", label: "Work", current: false },
   { href: "/cases/", label: "Case studies", current: onCases },
@@ -14,17 +16,31 @@ const links = [
 ];
 ---
 <div class="progress" id="progress" aria-hidden="true"></div>
-<header class="site-header">
+<header class="site-header" id="site-header">
   <div class="wrap bar">
     <a class="brand" href="/"><span>Faith <em>Adeboye</em></span></a>
-    <nav class="nav" aria-label="Main">
+
+    <nav class="nav" id="site-nav" aria-label="Main">
       {links.map((l) => (
         <a href={l.href} aria-current={l.current ? "page" : undefined}>{l.label}</a>
       ))}
     </nav>
+
     <div class="controls">
       <button id="theme-toggle" class="toggle" type="button" aria-pressed="false">Dark</button>
       <button id="size-toggle" class="toggle" type="button" aria-pressed="false" aria-label="Use larger text">A+</button>
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Open menu"
+      >
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+      </button>
     </div>
   </div>
 </header>
@@ -59,6 +75,41 @@ const links = [
     });
     sync();
 
+    /* ---- mobile menu ---- */
+    var header = document.getElementById("site-header");
+    var menuBtn = document.getElementById("menu-toggle");
+    var nav = document.getElementById("site-nav");
+
+    function setMenu(open) {
+      if (!header || !menuBtn) return;
+      header.dataset.menu = open ? "open" : "closed";
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+
+    if (menuBtn) {
+      menuBtn.addEventListener("click", function () {
+        setMenu(header.dataset.menu !== "open");
+      });
+      nav.addEventListener("click", function (e) {
+        if (e.target.closest("a")) setMenu(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && header.dataset.menu === "open") {
+          setMenu(false);
+          menuBtn.focus();
+        }
+      });
+      document.addEventListener("click", function (e) {
+        if (header.dataset.menu !== "open") return;
+        if (!header.contains(e.target)) setMenu(false);
+      });
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 860) setMenu(false);
+      });
+      setMenu(false);
+    }
+
     function onScroll() {
       var max = document.documentElement.scrollHeight - window.innerHeight;
       var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
@@ -69,8 +120,6 @@ const links = [
 
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // This inline script runs before <main>, so anything with [data-reveal]
-    // does not exist yet. Initialise it once the DOM is parsed.
     function initBelowFold() {
       var items = document.querySelectorAll("[data-reveal]");
       if (reduce || !("IntersectionObserver" in window)) {
@@ -86,9 +135,6 @@ const links = [
         }, { threshold: 0.12 });
         items.forEach(function (el) { io.observe(el); });
       }
-
-      // Work-card preview and focus handling live in scripts/workRail.ts so
-      // hover, keyboard focus, and the pinned rail share one owner.
     }
 
     if (document.readyState === "loading") {
