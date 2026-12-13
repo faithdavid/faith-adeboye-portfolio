@@ -84,16 +84,30 @@ const steps = [
             <ul class="filmstrip" role="list" aria-label="Selected video work" data-work-track>
               {work.map((w) => (
                 <li class="work-item">
-                  <a class="work-card" href="#contact" aria-label={`${w.title}, ${w.format}`}>
-                    <div class="work-frame">
+                  <button
+                    class="work-card"
+                    type="button"
+                    data-work-card
+                    data-label={`${w.title}, ${w.format}`}
+                    data-playing="false"
+                    aria-pressed="false"
+                    aria-label={`Play ${w.title}, ${w.format}`}
+                  >
+                    <span class="work-frame">
                       <img src={w.poster} alt={`${w.title}, ${w.format}`} width="720" height="1280" loading="lazy" decoding="async" />
                       <video data-src={w.video} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-                    </div>
-                    <div class="work-meta">
-                      <h3>{w.title}</h3>
+                      <span class="work-play" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none">
+                          <circle cx="32" cy="32" r="30" fill="rgba(20,19,15,0.42)" stroke="rgba(249,244,231,0.9)" stroke-width="2"/>
+                          <path d="M26 21.5 45 32 26 42.5z" fill="#f9f4e7"/>
+                        </svg>
+                      </span>
+                    </span>
+                    <span class="work-meta">
+                      <span class="work-title">{w.title}</span>
                       <span>{w.format}</span>
-                    </div>
-                  </a>
+                    </span>
+                  </button>
                 </li>
               ))}
             </ul>

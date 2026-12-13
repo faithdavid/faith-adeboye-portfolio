@@ -43,7 +43,7 @@ let soundOn = false;
 let currentVideo: HTMLVideoElement | null = null;
 
 if (scroller && pin && track && fill && count) {
-  const cards = Array.from(track.querySelectorAll<HTMLAnchorElement>(".work-card"));
+  const cards = Array.from(track.querySelectorAll<HTMLButtonElement>(".work-card"));
   const items = Array.from(track.querySelectorAll<HTMLElement>(".work-item"));
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const wideQuery = window.matchMedia("(min-width: 768px)");
@@ -302,9 +302,9 @@ if (scroller && pin && track && fill && count) {
     }
   }
 
-  function cardFrom(target: EventTarget | null): HTMLAnchorElement | null {
+  function cardFrom(target: EventTarget | null): HTMLButtonElement | null {
     return target instanceof Element
-      ? target.closest<HTMLAnchorElement>(".work-card")
+      ? target.closest<HTMLButtonElement>(".work-card")
       : null;
   }
 
@@ -338,6 +338,40 @@ if (scroller && pin && track && fill && count) {
     else cards[next].focus();
   });
 
+  const hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  function setCardState(card: HTMLButtonElement, playing: boolean): void {
+    card.dataset.playing = playing ? "true" : "false";
+    card.setAttribute("aria-pressed", String(playing));
+    const label = card.dataset.label || "video";
+    card.setAttribute("aria-label", `${playing ? "Pause" : "Play"} ${label}`);
+  }
+
+  function pauseCard(card: HTMLButtonElement): void {
+    const video = card.querySelector<HTMLVideoElement>("video");
+    if (video) video.pause();
+    setCardState(card, false);
+    if (video && currentVideo === video) currentVideo = null;
+  }
+
+  function playCard(card: HTMLButtonElement): void {
+    const video = card.querySelector<HTMLVideoElement>("video");
+    const source = video?.getAttribute("data-src");
+    if (!video || !source || motionQuery.matches) return;
+
+    // One video at a time, so a tap never leaves two clips talking over each other.
+    cards.forEach((other) => {
+      if (other !== card && other.dataset.playing === "true") pauseCard(other);
+    });
+
+    if (!video.getAttribute("src")) video.setAttribute("src", source);
+    video.muted = !soundOn;
+    currentVideo = video;
+    setCardState(card, true);
+    const attempt = video.play();
+    if (attempt) void attempt.catch(() => setCardState(card, false));
+  }
+
   function stopVideos(): void {
     track.querySelectorAll<HTMLVideoElement>("video").forEach((video) => {
       video.pause();
@@ -347,42 +381,28 @@ if (scroller && pin && track && fill && count) {
         /* metadata may not be loaded yet. */
       }
     });
+    cards.forEach((card) => setCardState(card, false));
+    currentVideo = null;
   }
 
-  function bindPreview(card: HTMLAnchorElement): void {
-    const video = card.querySelector<HTMLVideoElement>("video");
-    const source = video?.getAttribute("data-src");
-    if (!video || !source) return;
-
-    const start = (): void => {
-      if (motionQuery.matches) return;
-      if (!video.getAttribute("src")) video.setAttribute("src", source);
-      video.muted = !soundOn;
-      currentVideo = video;
-      const attempt = video.play();
-      if (attempt) void attempt.catch(() => {});
-    };
-
-    const stop = (): void => {
-      video.pause();
-      if (currentVideo === video) currentVideo = null;
-      try {
-        video.currentTime = 0;
-      } catch {
-        /* metadata may not be loaded yet. */
-      }
-    };
-
-    card.addEventListener("mouseenter", start);
-    card.addEventListener("mouseleave", () => {
-      if (card.contains(document.activeElement)) return;
-      stop();
+  function bindCard(card: HTMLButtonElement): void {
+    // Touch and keyboard: the button toggles. No navigation, so a tap can never
+    // send the page to the contact anchor.
+    card.addEventListener("click", () => {
+      if (card.dataset.playing === "true") pauseCard(card);
+      else playCard(card);
     });
-    card.addEventListener("focus", start);
-    card.addEventListener("blur", stop);
+
+    // Pointer devices keep the hover preview.
+    if (hoverQuery.matches) {
+      card.addEventListener("mouseenter", () => playCard(card));
+      card.addEventListener("mouseleave", () => {
+        if (!card.contains(document.activeElement)) pauseCard(card);
+      });
+    }
   }
 
-  cards.forEach(bindPreview);
+  cards.forEach(bindCard);
 
   soundButton?.addEventListener("click", () => {
     soundOn = !soundOn;

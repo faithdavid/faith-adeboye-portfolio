@@ -475,20 +475,33 @@ html[data-theme="dark"] .work-sound {
   flex: 0 0 min(78vw, 340px);
   display: flex; scroll-snap-align: start;
 }
-.work-card { display: block; width: 100%; text-decoration: none; color: inherit; }
+.work-card {
+  display: block; width: 100%; padding: 0; border: 0; background: none;
+  text-decoration: none; color: inherit; text-align: left; cursor: pointer;
+  font: inherit; -webkit-tap-highlight-color: transparent;
+}
+.work-card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: 16px; }
 .work-frame {
-  position: relative; aspect-ratio: 9 / 16; overflow: hidden;
+  display: block; position: relative; aspect-ratio: 9 / 16; overflow: hidden;
   border-radius: 14px; background: #000; border: 1px solid var(--color-rule);
 }
 .work-frame img, .work-frame video {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
 }
 .work-frame video { opacity: 0; transition: opacity 200ms ease-out; }
-.work-card:hover .work-frame video,
-.work-card:focus-within .work-frame video { opacity: 1; }
+.work-card[data-playing="true"] .work-frame video { opacity: 1; }
+
+/* play / pause affordance, so a tap is obviously a tap */
+.work-play {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  pointer-events: none; opacity: 1; transition: opacity 180ms ease;
+}
+.work-play svg { width: 58px; height: 58px; display: block; }
+.work-card[data-playing="true"] .work-play { opacity: 0; }
+
 .work-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 12px; }
-.work-meta h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; margin: 0; }
-.work-meta span { color: var(--color-muted); font-size: max(0.75rem, 12px); text-transform: uppercase; letter-spacing: 0.08em; }
+.work-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; margin: 0; }
+.work-meta > span:last-child { color: var(--color-muted); font-size: max(0.75rem, 12px); text-transform: uppercase; letter-spacing: 0.08em; }
 
 .work-progress { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
 .work-progress-line {
@@ -1450,6 +1463,20 @@ html[data-theme="light"] .band .btn.primary:hover {
   .work-frame video { display: none; }
   .card3d { transform: none !important; }
   .card3d-sheen { display: none; }
+}
+
+@media (max-width: 767px) {
+  /* the plants are decoration for the pinned desktop portal */
+  .portal-bed { display: none; }
+}
+@media (max-width: 640px) {
+  /* a phone cannot show a full 9:16 card and its caption at once */
+  .work-item { flex-basis: min(74vw, 300px); }
+  .work-frame { aspect-ratio: auto; height: min(54svh, 400px); }
+  .work-play svg { width: 48px; height: 48px; }
+  /* caption stacks, so a long title is never squeezed by the duration */
+  .work-meta { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .work-title { font-size: 1.15rem; }
 }
 
 /* ---- mobile menu ---- */
