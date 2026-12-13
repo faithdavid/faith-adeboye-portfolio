@@ -115,24 +115,24 @@ export const cases: CaseStudy[] = [
   {
     slug: "aes",
     num: "05",
-    title: "AES, a file tool that remembers the name",
-    kicker: "Final year project, cryptography",
+    title: "PDF AES Tool, which encrypts the name too",
+    kicker: "Final year research project",
     summary:
-      "A browser tool that encrypts any file with AES and a password, saves it as a random .enc file, and carries the original filename and extension inside the encrypted payload so decryption gives both back.",
+      "A browser tool that encrypts a PDF with AES-256 and hides the filename as well, so the file that lands on disk reveals neither the document nor what it is called. Built as the practical half of an undergraduate research project on metadata exposure.",
     problem:
-      "Encrypting one file is easy. Encrypting a folder of them is not, because the filename tells you what the document is before you decrypt anything. Keep the name and it leaks. Rename the output and the original name is gone for good.",
+      "Most encryption tools protect the contents of a file and leave the filename in the clear. A filename is often enough on its own: contract_acme_lawsuit_draft.pdf tells you what matters before anyone decrypts a byte. The research question was whether a browser-only tool could protect the label as well as the payload, without a server and without making the tool harder to use.",
     steps: [
-      { t: "Read the bytes", d: "The file is read into a byte array and handed to CryptoJS as a WordArray, so the same code path works for a PDF, an image, or anything else." },
-      { t: "Encrypt with a password", d: "AES runs with the passphrase the user types and returns a base64 payload. No key is stored anywhere, so the password is the only way back in." },
-      { t: "Carry the name inside", d: "The original filename is hex-encoded and stored inside the same payload, next to the extension. The file that lands on disk is twelve random hex characters plus .enc, which says nothing about the contents." },
-      { t: "Restore on decrypt", d: "Decryption reads the payload, decodes the hex name, rebuilds a blob with the right MIME type, and the browser downloads it under its original name and extension." },
+      { t: "Nothing leaves the device", d: "The whole workflow runs client side in the browser. The file and the password never touch a server, so there is no store to breach and the tool works offline." },
+      { t: "AES-256 over the bytes", d: "The PDF is read as bytes and encrypted with CryptoJS AES using the password the user types. No key is kept anywhere, so the password is the only way back in." },
+      { t: "The name goes inside the payload", d: "The original filename is hex-encoded and stored in the same encrypted container as the payload. What gets saved is twelve random hex characters and a .enc extension, which says nothing about the contents." },
+      { t: "Decrypt restores the document", d: "The same password decrypts the container, the encoded name is recovered, and the browser rebuilds the PDF and saves it back to the device." },
     ],
-    flow: ["Select file", "Password", "AES encrypt", "name + bytes", "random .enc", "Decrypt", "Original name"],
-    stack: ["Svelte 5", "TypeScript", "Vite", "CryptoJS", "Pico CSS"],
+    flow: ["Select PDF", "Password", "AES-256", "name + bytes", "random .enc", "Decrypt", "PDF restored"],
+    stack: ["Svelte", "TypeScript", "Vite", "CryptoJS", "PicoCSS"],
     outcome:
-      "A file goes in and comes back identical, under its own name, with nothing in the encrypted filename to say what it was. The project started from an existing Svelte demo, and the round trip, the filename handling and the file format were rebuilt until both directions worked.",
+      "Functional testing confirmed the round trip on sample PDFs, correct handling of a wrong password and a missing file, and a two mode interface that a non technical user can follow. The report names two honest limits: the recovered file can save with a doubled extension such as .pdf.pdf, and the password should be stretched with PBKDF2 or Argon2 before the key is used. Both are the next fixes, not unknowns.",
     image: "/cases/aes.jpg",
-    imageAlt: "The AES tool with encrypt and decrypt modes, a password field with a reveal toggle, and a file picker.",
+    imageAlt: "The PDF AES Tool with encrypt and decrypt modes, a password field with a reveal toggle, and a file picker.",
     accent: "var(--color-accent)",
   },
 ];
