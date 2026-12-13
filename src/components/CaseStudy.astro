@@ -31,6 +31,11 @@ const outcomeId = `${study.slug}-outcome`;
                 Live demo <span aria-hidden="true">&#8599;</span>
               </a>
             )}
+            {study.doc && (
+              <a class="btn" href={study.doc.href} target="_blank" rel="noreferrer">
+                {study.doc.label} <span aria-hidden="true">&#8599;</span>
+              </a>
+            )}
             <a class="btn" href={PDF_HREF}>Case study PDF</a>
             {study.repo && (
               <a class="btn ghost" href={study.repo} target="_blank" rel="noreferrer">

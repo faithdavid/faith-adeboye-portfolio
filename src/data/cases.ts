@@ -11,6 +11,7 @@ export interface CaseStudy {
   outcome: string;
   live?: string;
   art?: string;
+  doc?: { href: string; label: string };
   image: string;
   imageAlt: string;
   repo?: string;
@@ -133,6 +134,7 @@ export const cases: CaseStudy[] = [
       "Functional testing confirmed the round trip on sample PDFs, correct handling of a wrong password and a missing file, and a two mode interface that a non technical user can follow. The report names two honest limits: the recovered file can save with a doubled extension such as .pdf.pdf, and the password should be stretched with PBKDF2 or Argon2 before the key is used. Both are the next fixes, not unknowns.",
     image: "/cases/aes.jpg",
     imageAlt: "The PDF AES Tool with encrypt and decrypt modes, a password field with a reveal toggle, and a file picker.",
+    doc: { href: "/work/AES_Final_Year_Project_Adeboye.pdf", label: "Read the report (PDF, 89 pages)" },
     accent: "var(--color-accent)",
   },
 ];
